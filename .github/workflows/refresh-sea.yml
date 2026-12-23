@@ -1,0 +1,41 @@
+name: Refresh contribution fleet
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # Daily at 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-sea
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'oceanzove/oceanzove' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Draw the last 12 weeks of public contributions
+        run: node scripts/refresh-sea.mjs
+
+      - name: Publish changed artwork
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- assets/contributions.svg assets/contributions-mobile.svg
+          if git diff --cached --quiet; then
+            echo "Fleet is up to date."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Update the contribution fleet'
+          git -c credential.helper= -c 'credential.https://github.com.helper=!gh auth git-credential' \
+            push origin HEAD:refs/heads/main

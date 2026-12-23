@@ -23,6 +23,13 @@
   <img src="./assets/swift.svg" alt="Swift" title="Swift" width="70">
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(max-width: 760px)" srcset="./assets/contributions-mobile.svg">
+    <img src="./assets/contributions.svg" width="100%" alt="Contributions over the past 12 weeks. Each ship is one week. Larger ships mark busier weeks, buoys mark zero. The date below each total is the start of the week.">
+  </picture>
+</p>
+
 <p align="center"><samp><a href="https://t.me/zovedeveloper">Message me on Telegram</a></samp></p>
 
 <details>
