@@ -17,10 +17,3 @@
   <img src="./assets/typescript.svg" alt="TypeScript" title="TypeScript" width="88">
   <img src="./assets/swift.svg" alt="Swift" title="Swift" width="70">
 </p>
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 640px)" srcset="./assets/contributions-mobile.svg">
-    <img src="./assets/contributions.svg" width="100%" alt="Public GitHub contributions over the last year. Each column is a week. Taller, brighter green squares mark busier days.">
-  </picture>
-</p>
