@@ -98,20 +98,20 @@ function label(x, y, value, size, color, anchor = 'start', weight = 400) {
 function panel(cells, columns, mobile) {
   const x = 127;
   // Keep the tallest Sunday blocks clear of month labels.
-  const y = cells.some(c => c.row === 0 && c.level >= 3) ? 122 : 115;
-  const size = mobile ? 22 : 18.8;
+  const y = mobile || cells.some(c => c.row === 0 && c.level >= 3) ? 126 : 115;
+  const size = mobile ? 34 : 18.8;
   const lines = [];
-  let right = x + columns * pitch + 4;
+  let right = x + columns * pitch;
   // Walk month starts backwards so the newest label always fits, even in a partial week.
   for (const cell of [...cells].reverse()) {
     if (!cell.d.endsWith('-01') && cell !== cells[0]) continue;
-    const left = Math.min(x + cell.col * pitch + 3, x + columns * pitch - size * 2);
-    if (right - left < size * 2) continue;
+    const left = Math.min(x + cell.col * pitch + 3, right - size * 2);
+    if (left < x) continue;
     lines.push(label(left, 94, month.format(new Date(cell.d)), size, '#d7dee6'));
     right = left - size * .3;
   }
   for (const [row, name] of [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']]) {
-    lines.push(label(x - row * inset - 14, y + row * rowPitch + 11, name, mobile ? 21 : 18.3, '#ced6df', 'end'));
+    lines.push(label(x - row * inset - 14, y + row * rowPitch + 11, name, mobile ? 31 : 18.3, '#ced6df', 'end'));
   }
 
   // Draw the farthest row first so raised blocks hide only their neighbours' edges.
@@ -124,29 +124,28 @@ function panel(cells, columns, mobile) {
 
 export function render(days, mobile = false) {
   const offset = new Date(days[0].d).getUTCDay();
-  const weeks = Math.ceil((offset + days.length) / 7);
-  const columns = mobile ? Math.ceil(weeks / 2) : weeks;
-  const panels = mobile ? [[], []] : [[]];
-  for (const [i, day] of days.entries()) {
-    const col = Math.floor((offset + i) / 7);
-    panels[Math.floor(col / columns)].push({ ...day, col: col % columns, row: (offset + i) % 7 });
-  }
-
+  const columns = Math.ceil((offset + days.length) / 7);
+  const cells = days.map((day, i) => ({
+    ...day, col: Math.floor((offset + i) / 7), row: (offset + i) % 7,
+  }));
   const width = Math.ceil(173 + columns * pitch);
-  const height = mobile ? 570 : 356;
+  const height = mobile ? 420 : 356;
+  const borderY = mobile ? 80 : 58;
   const total = sum(days);
   const heading = total.toLocaleString('en-US') + (total === 1 ? ' contribution' : ' contributions') + ' in the last year';
   const legend = colors.map((_, i) => `<use x="${i * 27}" xlink:href="#key${i}"/>`).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description">
 <title id="title">${heading}</title>
-<desc id="description">${days[0].d} – ${days.at(-1).d}. Weeks run from Sunday to Saturday. Taller green blocks mark busier days.${mobile ? ' The second half continues below.' : ''}</desc>
+<desc id="description">${days[0].d} – ${days.at(-1).d}. Weeks run from Sunday to Saturday. Taller green blocks mark busier days.</desc>
 <defs>${definitions()}</defs>
 <g font-family="Helvetica Neue, Arial, sans-serif">
 <rect width="${width}" height="${height}" fill="#0d1117"/>
-${label(21, 37, heading, mobile ? 31 : 26, '#e6edf3', 'start', 500)}
-<rect x="19" y="58" width="${width-38}" height="${height-75}" rx="11" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
-${panels.map((cells, i) => `<g transform="translate(0 ${214*i})">\n${panel(cells, columns, mobile)}\n</g>`).join('\n')}
-<g transform="translate(${width-244} ${height-63})">
+${label(21, mobile ? 56 : 37, heading, mobile ? 48 : 26, '#e6edf3', 'start', 500)}
+<rect x="19" y="${borderY}" width="${width-38}" height="${height-borderY-17}" rx="11" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+<g transform="translate(0 ${mobile ? 35 : 0})">
+${panel(cells, columns, mobile)}
+</g>
+<g transform="translate(${width-(mobile ? 332 : 244)} ${height-63})${mobile ? ' scale(1.4)' : ''}">
 ${label(-12, 11, 'Less', mobile ? 21 : 18, '#adb6c1', 'end')}${legend}${label(145, 11, 'More', mobile ? 21 : 18, '#adb6c1')}
 </g>
 </g></svg>\n`;

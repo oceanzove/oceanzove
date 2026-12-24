@@ -44,6 +44,12 @@ for (let offset = 0; offset < 7; offset++) {
       assert.match(svg, /<svg\b[\s\S]*<\/svg>\s*$/);
       assert.doesNotMatch(svg, /undefined|NaN|Infinity|<script/i);
       assert.equal(svg.match(/data-date=/g)?.length, length);
+      // Following any weekday from January through December must never wrap.
+      const sundays = [...svg.matchAll(/data-date="([^"]+)"[^>]*translate\(([\d.]+) ([\d.]+)\)/g)]
+        .filter(([, date]) => new Date(date).getUTCDay() === 0);
+      assert.ok(sundays.length >= 52);
+      assert.equal(new Set(sundays.map(([, , , y]) => y)).size, 1);
+      assert.ok(sundays.every(([, , x], i) => i === 0 || Number(x) > Number(sundays[i - 1][2])));
       const found = [...svg.matchAll(/data-date="([^"]+)"\s+data-count="(\d+)"\s+data-level="(\d+)"/g)]
         .map(([, d, n, level]) => ({ d, n: Number(n), level: Number(level) }))
         .sort((a, b) => a.d.localeCompare(b.d));
