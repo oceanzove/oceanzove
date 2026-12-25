@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1432" height="356" viewBox="0 0 1432 356" role="img" aria-labelledby="title description">
-<title id="title">185 contributions in the last year</title>
-<desc id="description">2025-12-21 – 2026-12-24. Weeks run from Sunday to Saturday. Taller green blocks mark busier days.</desc>
+<title id="title">211 contributions in the last year</title>
+<desc id="description">2025-12-21 – 2026-12-25. Weeks run from Sunday to Saturday. Taller green blocks mark busier days.</desc>
 <defs><linearGradient id="top0" x2="0.5" y2="1"><stop stop-color="#293340"/><stop offset="1" stop-color="#232c36"/></linearGradient><linearGradient id="front0" x2="0" y2="1"><stop stop-color="#202934"/><stop offset="1" stop-color="#141b25"/></linearGradient><linearGradient id="side0" x2="1" y2="0.6"><stop stop-color="#111720"/><stop offset="1" stop-color="#141b25"/></linearGradient><g id="day0">
     <rect transform="matrix(1 0 -0.33 1 4.92 2)" width="19.75" height="15.1" rx="2.05" fill="#070b11" /><rect transform="matrix(1 0 -0.33 1 4.92 1)" width="19.75" height="15.1" rx="2.05" fill="#080c11" /><rect transform="matrix(1 0 -0.33 1 4.92 0)" width="19.75" height="15.1" rx="2.05" fill="#141b25" />
     <path d="M 22.61627906976744 -4.4 q 2.05 0 1.3825581395348836 2.05 L 20.417441860465118 8.649999999999999 Q 19.75 10.7 17.7 10.7 V 15.1 Q 19.75 15.1 20.417441860465118 13.05 L 23.998837209302323 2.05 Q 24.66627906976744 0 22.61627906976744 0 Z" fill="url(#side0)"/>
@@ -96,7 +96,7 @@
   </g></defs>
 <g font-family="Helvetica Neue, Arial, sans-serif">
 <rect width="1432" height="356" fill="#0d1117"/>
-<text x="21" y="37" font-size="26" fill="#e6edf3" font-weight="500" text-anchor="start">185 contributions in the last year</text>
+<text x="21" y="37" font-size="26" fill="#e6edf3" font-weight="500" text-anchor="start">211 contributions in the last year</text>
 <rect x="19" y="58" width="1394" height="281" rx="11" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
 <g transform="translate(0 0)">
 <text x="1293.75" y="94" font-size="18.8" fill="#d7dee6" font-weight="400" text-anchor="start">Dec</text>
@@ -378,7 +378,7 @@
 <g data-date="2026-12-03" data-count="0" data-level="0" transform="translate(1262.75 201)"><title>2026-12-03 · 0 contributions</title><use xlink:href="#day0"/></g>
 <g data-date="2026-12-10" data-count="7" data-level="3" transform="translate(1286.5 201)"><title>2026-12-10 · 7 contributions</title><use xlink:href="#day3"/></g>
 <g data-date="2026-12-17" data-count="2" data-level="1" transform="translate(1310.25 201)"><title>2026-12-17 · 2 contributions</title><use xlink:href="#day1"/></g>
-<g data-date="2026-12-24" data-count="2" data-level="1" transform="translate(1334 201)"><title>2026-12-24 · 2 contributions</title><use xlink:href="#day1"/></g>
+<g data-date="2026-12-24" data-count="15" data-level="4" transform="translate(1334 201)"><title>2026-12-24 · 15 contributions</title><use xlink:href="#day4"/></g>
 <g data-date="2025-12-26" data-count="0" data-level="0" transform="translate(92 222.5)"><title>2025-12-26 · 0 contributions</title><use xlink:href="#day0"/></g>
 <g data-date="2026-01-02" data-count="0" data-level="0" transform="translate(115.75 222.5)"><title>2026-01-02 · 0 contributions</title><use xlink:href="#day0"/></g>
 <g data-date="2026-01-09" data-count="0" data-level="0" transform="translate(139.5 222.5)"><title>2026-01-09 · 0 contributions</title><use xlink:href="#day0"/></g>
@@ -431,6 +431,7 @@
 <g data-date="2026-12-04" data-count="3" data-level="1" transform="translate(1255.75 222.5)"><title>2026-12-04 · 3 contributions</title><use xlink:href="#day1"/></g>
 <g data-date="2026-12-11" data-count="1" data-level="1" transform="translate(1279.5 222.5)"><title>2026-12-11 · 1 contribution</title><use xlink:href="#day1"/></g>
 <g data-date="2026-12-18" data-count="22" data-level="4" transform="translate(1303.25 222.5)"><title>2026-12-18 · 22 contributions</title><use xlink:href="#peak"/></g>
+<g data-date="2026-12-25" data-count="13" data-level="4" transform="translate(1327 222.5)"><title>2026-12-25 · 13 contributions</title><use xlink:href="#day4"/></g>
 <g data-date="2025-12-27" data-count="0" data-level="0" transform="translate(85 244)"><title>2025-12-27 · 0 contributions</title><use xlink:href="#day0"/></g>
 <g data-date="2026-01-03" data-count="0" data-level="0" transform="translate(108.75 244)"><title>2026-01-03 · 0 contributions</title><use xlink:href="#day0"/></g>
 <g data-date="2026-01-10" data-count="0" data-level="0" transform="translate(132.5 244)"><title>2026-01-10 · 0 contributions</title><use xlink:href="#day0"/></g>
